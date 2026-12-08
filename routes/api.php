@@ -1,8 +1,13 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TaskController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::get('/health', function () {
+    return response()->json([
+        'status' => 'OK',
+        'message' => 'Team Task Manager API is running'
+    ]);
+});
+
+Route::apiResource('tasks', TaskController::class);
